@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { useLanguage } from '../../i18n/LanguageContext'
+import { LANGUAGES, useLanguage, type Language } from '../../i18n/LanguageContext'
 import { useTheme } from '../../theme/ThemeContext'
 
+// Nome di ogni lingua nella lingua stessa, per gli screen reader
+const LANGUAGE_NAMES: Record<Language, string> = {
+  it: 'Italiano',
+  en: 'English',
+  de: 'Deutsch',
+}
+
 export function Navbar() {
-  const { lang, t, toggleLang } = useLanguage()
+  const { lang, t, setLang } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
   // La home è una "cover" editoriale: la navigazione principale vive già nell'hero
@@ -39,10 +46,10 @@ export function Navbar() {
           &lt;Di <span className="text-pink-400">/</span>&gt;
         </NavLink>
 
-        {/* Nav links — visibili solo su desktop (nascosti su mobile con md:flex).
+        {/* Nav links — visibili solo da lg in su (sotto, i testi più lunghi non ci starebbero).
             Sulla home non compaiono: la navigazione è l'indice nell'hero. */}
         {!isHome && (
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             {links.map(link => (
               <NavLink
                 key={link.to}
@@ -58,8 +65,8 @@ export function Navbar() {
           </nav>
         )}
 
-        {/* Theme toggle + Language toggle + hamburger (mobile) */}
-        <div className="flex items-center gap-3">
+        {/* Theme toggle + selettore lingua + hamburger (mobile e tablet) */}
+        <div className="flex items-center gap-2 sm:gap-3">
 
           {/* Toggle tema: ☀️ in dark mode per tornare al chiaro, 🌙 in light mode per il buio */}
           <button
@@ -80,19 +87,34 @@ export function Navbar() {
             )}
           </button>
 
-          {/* Toggle lingua: mostra la lingua verso cui si può cambiare */}
-          <button
-            onClick={toggleLang}
-            className="text-xs font-semibold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full border border-pink-200 dark:border-pink-800 text-pink-500 hover:bg-pink-50 dark:hover:bg-pink-950/30 transition-colors"
-            aria-label="Switch language"
+          {/* Selettore lingua: un bottone per lingua, quella attiva è evidenziata */}
+          <div
+            role="group"
+            aria-label="Lingua / Language / Sprache"
+            className="flex items-center p-0.5 rounded-full border border-pink-200 dark:border-pink-800"
           >
-            {lang === 'it' ? 'EN' : 'IT'}
-          </button>
+            {LANGUAGES.map(code => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                aria-label={`${code.toUpperCase()} – ${LANGUAGE_NAMES[code]}`}
+                className={`text-xs font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-1.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pink-400 ${lang === code
+                  ? 'bg-pink-100 dark:bg-pink-950 text-pink-600 dark:text-pink-300'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-pink-500 dark:hover:text-pink-400'
+                  }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
 
-          {/* Hamburger — visibile solo su mobile, mai sulla home */}
+          {/* Hamburger — visibile sotto lg, mai sulla home */}
           {!isHome && (
             <button
-              className="md:hidden p-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+              className="lg:hidden p-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
               onClick={() => setMenuOpen(prev => !prev)}
               aria-label="Toggle menu"
             >
@@ -112,7 +134,7 @@ export function Navbar() {
 
       {/* Menu mobile — si apre sotto la navbar quando menuOpen è true */}
       {!isHome && menuOpen && (
-        <div className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-6 py-5 flex flex-col gap-4">
+        <div className="lg:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-6 py-5 flex flex-col gap-4">
           {links.map(link => (
             <NavLink
               key={link.to}

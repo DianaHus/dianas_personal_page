@@ -201,6 +201,7 @@ export const it: Translations = {
 
   events: {
     title: 'Hackathon & Eventi',
+    upcomingLabel: 'In arrivo',
     items: [
       {
         date: '20-30 Ott 2026',

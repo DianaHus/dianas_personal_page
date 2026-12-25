@@ -4,9 +4,10 @@ import { Reveal } from '../animations/Reveal'
 
 interface EventCardProps {
   item: EventItem
+  upcomingLabel: string
 }
 
-function EventCard({ item }: EventCardProps) {
+function EventCard({ item, upcomingLabel }: EventCardProps) {
   return (
     <div className={`rounded-2xl p-6 flex flex-col gap-4 h-full ${
       item.upcoming
@@ -17,7 +18,7 @@ function EventCard({ item }: EventCardProps) {
       {/* Upcoming badge */}
       {item.upcoming && (
         <span className="self-start text-xs font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full bg-pink-50 dark:bg-pink-950/30 text-pink-400 dark:text-pink-500 border border-pink-200 dark:border-pink-800">
-          Coming up
+          {upcomingLabel}
         </span>
       )}
 
@@ -106,7 +107,7 @@ export function Events() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {events.items.map((item, i) => (
             <Reveal key={i} delayIndex={Math.min(i + 2, 10)}>
-              <EventCard item={item} />
+              <EventCard item={item} upcomingLabel={events.upcomingLabel} />
             </Reveal>
           ))}
         </div>

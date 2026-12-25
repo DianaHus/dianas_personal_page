@@ -1,7 +1,8 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { en, type Translations } from './en'
 import { it } from './it'
+import { de } from './de'
 
 // =============================================================================
 // LANGUAGE CONTEXT
@@ -15,14 +16,21 @@ import { it } from './it'
 //   3. useLanguage() nei componenti — legge il valore dal context
 // =============================================================================
 
-// Union type: solo questi due valori sono accettati per la lingua
-type Language = 'it' | 'en'
+// Dizionari disponibili: per aggiungere una lingua basta una riga qui
+const translations = { it, en, de } satisfies Record<string, Translations>
+
+// Union type ricavato dalle chiavi: 'it' | 'en' | 'de'
+export type Language = keyof typeof translations
+
+export const LANGUAGES = Object.keys(translations) as Language[]
+
+const STORAGE_KEY = 'lang'
 
 // Il tipo del valore che il context espone ai componenti figli
 interface LanguageContextType {
   lang: Language
   t: Translations       // `t` = translations (convenzione comune nelle app i18n)
-  toggleLang: () => void
+  setLang: (lang: Language) => void
 }
 
 // Creiamo il context con `null` come valore iniziale.
@@ -36,18 +44,23 @@ const LanguageContext = createContext<LanguageContextType | null>(null)
 // `{ children: ReactNode }` è il pattern standard per componenti wrapper.
 // =============================================================================
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // useState con tipo esplicito `Language` — TypeScript capisce che
-  // setLang accetta solo 'it' o 'en', non qualsiasi stringa
-  const [lang, setLang] = useState<Language>('it')
+  // Inizializzazione lazy: riprende l'ultima lingua scelta, altrimenti italiano
+  const [lang, setLang] = useState<Language>(() => {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    return LANGUAGES.find(l => l === saved) ?? 'it'
+  })
 
-  // Alterna tra le due lingue — `prev` è tipizzato automaticamente come `Language`
-  const toggleLang = () => setLang(prev => (prev === 'it' ? 'en' : 'it'))
+  // Aggiorna <html lang> (screen reader, sillabazione, traduttori) e ricorda la scelta
+  useEffect(() => {
+    document.documentElement.lang = lang
+    localStorage.setItem(STORAGE_KEY, lang)
+  }, [lang])
 
   // Selezioniamo il dizionario corretto in base allo stato corrente
-  const t: Translations = lang === 'it' ? it : en
+  const t: Translations = translations[lang]
 
   return (
-    <LanguageContext.Provider value={{ lang, t, toggleLang }}>
+    <LanguageContext.Provider value={{ lang, t, setLang }}>
       {children}
     </LanguageContext.Provider>
   )

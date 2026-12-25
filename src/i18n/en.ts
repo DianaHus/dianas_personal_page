@@ -4,7 +4,7 @@ import type { Project, ExperienceItem, EventItem, GermanBlock } from '../types'
 // INTERFACCIA DELLE TRADUZIONI
 //
 // Definiamo qui la "forma" di tutte le traduzioni.
-// Viene importata da `it.ts` per garantire che entrambe le lingue
+// Viene importata da `it.ts` e `de.ts` per garantire che tutte le lingue
 // abbiano esattamente le stesse chiavi — TypeScript ci avvisa a compile time
 // se ci dimentichiamo di tradurre qualcosa.
 // =============================================================================
@@ -42,6 +42,7 @@ export interface Translations {
   }
   events: {
     title: string
+    upcomingLabel: string   // badge degli eventi futuri
     items: EventItem[]
   }
   contacts: {
@@ -57,7 +58,7 @@ export interface Translations {
 // TRADUZIONI IN INGLESE
 //
 // `en` è tipizzato esplicitamente come `Translations`: se aggiungiamo una nuova
-// chiave all'interfaccia, TypeScript ci obbliga ad aggiungerla anche qui e in it.ts.
+// chiave all'interfaccia, TypeScript ci obbliga ad aggiungerla anche qui, in it.ts e in de.ts.
 // =============================================================================
 export const en: Translations = {
   nav: {
@@ -257,6 +258,7 @@ export const en: Translations = {
 
   events: {
     title: 'Hackathons & Events',
+    upcomingLabel: 'Coming up',
     items: [
       {
         date: '20-30 Oct 2026',
