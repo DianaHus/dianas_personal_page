@@ -14,11 +14,25 @@ export function Navbar() {
   const { lang, t, setLang } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
-  // La home è una "cover" editoriale: la navigazione principale vive già nell'hero
-  // (l'indice numerato 01–05), quindi qui nascondiamo i link — restano solo logo,
+  // La home è una "cover" con colori suoi: la navigazione principale vive già nell'hero
+  // (l'elenco delle pagine in fondo), quindi qui nascondiamo i link — restano solo logo,
   // tema e lingua. Su tutte le altre pagine la navbar è invariata.
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+
+  // Anello di focus ben visibile sui colori della home
+  const homeFocus = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-pop-blu dark:focus-visible:outline-pop-burro'
+
+  const languageColors = (active: boolean) => {
+    if (isHome) {
+      return active
+        ? 'bg-pop-blu text-pop-burro dark:bg-pop-burro dark:text-pop-blu'
+        : 'hover:bg-pop-sole hover:text-pop-blu'
+    }
+    return active
+      ? 'bg-pink-100 dark:bg-pink-950 text-pink-600 dark:text-pink-300'
+      : 'text-gray-500 dark:text-gray-400 hover:text-pink-500 dark:hover:text-pink-400'
+  }
 
   // Stato locale per il menu mobile — non serve nel context perché
   // è rilevante solo per questo componente
@@ -34,16 +48,20 @@ export function Navbar() {
   ]
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md transition-colors duration-300 ${isHome ? '' : 'border-b border-gray-100 dark:border-gray-800'}`}>
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className={`fixed top-0 left-0 right-0 z-50 ${isHome
+      ? 'bg-pop-burro dark:bg-pop-blu text-pop-blu dark:text-pop-burro'
+      : 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-md transition-colors duration-300 border-b border-gray-100 dark:border-gray-800'}`}>
+      <div className={`h-16 flex items-center justify-between px-6 ${isHome ? 'lg:px-16' : 'max-w-6xl mx-auto'}`}>
 
         {/* Brand / logo */}
         <NavLink
           to="/"
           end
-          className="font-serif text-xl font-medium text-gray-900 dark:text-gray-100 hover:opacity-70 transition-opacity"
+          className={isHome
+            ? `font-display text-2xl font-extrabold rounded ${homeFocus}`
+            : 'font-serif text-xl font-medium text-gray-900 dark:text-gray-100 hover:opacity-70 transition-opacity'}
         >
-          &lt;Di <span className="text-pink-400">/</span>&gt;
+          &lt;Di <span className={isHome ? undefined : 'text-pink-400'}>/</span>&gt;
         </NavLink>
 
         {/* Nav links — visibili solo da lg in su (sotto, i testi più lunghi non ci starebbero).
@@ -71,7 +89,9 @@ export function Navbar() {
           {/* Toggle tema: ☀️ in dark mode per tornare al chiaro, 🌙 in light mode per il buio */}
           <button
             onClick={toggleTheme}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className={`flex items-center justify-center rounded-full transition-colors ${isHome
+              ? `w-9 h-9 border-2 border-pop-blu dark:border-pop-burro hover:bg-pop-sole hover:text-pop-blu ${homeFocus}`
+              : 'w-8 h-8 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800'}`}
             aria-label="Toggle dark mode"
           >
             {theme === 'dark' ? (
@@ -91,7 +111,9 @@ export function Navbar() {
           <div
             role="group"
             aria-label="Lingua / Language / Sprache"
-            className="flex items-center p-0.5 rounded-full border border-pink-200 dark:border-pink-800"
+            className={`flex items-center p-0.5 rounded-full ${isHome
+              ? 'border-2 border-pop-blu dark:border-pop-burro'
+              : 'border border-pink-200 dark:border-pink-800'}`}
           >
             {LANGUAGES.map(code => (
               <button
@@ -101,10 +123,7 @@ export function Navbar() {
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
                 aria-label={`${code.toUpperCase()} – ${LANGUAGE_NAMES[code]}`}
-                className={`text-xs font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-1.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pink-400 ${lang === code
-                  ? 'bg-pink-100 dark:bg-pink-950 text-pink-600 dark:text-pink-300'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-pink-500 dark:hover:text-pink-400'
-                  }`}
+                className={`text-xs font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-1.5 rounded-full transition-colors ${isHome ? homeFocus : 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pink-400'} ${languageColors(lang === code)}`}
               >
                 {code}
               </button>
