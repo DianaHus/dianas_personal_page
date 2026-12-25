@@ -10,13 +10,14 @@ const LANGUAGE_NAMES: Record<Language, string> = {
   de: 'Deutsch',
 }
 
+// Anello di focus ben visibile su tutti i colori del sito
+const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-pop-blu dark:focus-visible:outline-pop-burro'
+
 export function Navbar() {
   const { lang, t, setLang } = useLanguage()
   const { theme, toggleTheme } = useTheme()
 
-  // La home è una "cover" editoriale: la navigazione principale vive già nell'hero
-  // (l'indice numerato 01–05), quindi qui nascondiamo i link — restano solo logo,
-  // tema e lingua. Su tutte le altre pagine la navbar è invariata.
+  // Sulla home i link non compaiono: la navigazione è l'elenco delle pagine nell'hero
   const { pathname } = useLocation()
   const isHome = pathname === '/'
 
@@ -34,30 +35,27 @@ export function Navbar() {
   ]
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md transition-colors duration-300 ${isHome ? '' : 'border-b border-gray-100 dark:border-gray-800'}`}>
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-pop-burro dark:bg-pop-blu text-pop-blu dark:text-pop-burro">
+      <div className="h-16 flex items-center justify-between px-6 lg:px-16">
 
         {/* Brand / logo */}
         <NavLink
           to="/"
           end
-          className="font-serif text-xl font-medium text-gray-900 dark:text-gray-100 hover:opacity-70 transition-opacity"
+          onClick={() => setMenuOpen(false)}
+          className={`font-display text-2xl font-extrabold ${FOCUS}`}
         >
-          &lt;Di <span className="text-pink-400">/</span>&gt;
+          &lt;Di <span>/</span>&gt;
         </NavLink>
 
-        {/* Nav links — visibili solo da lg in su (sotto, i testi più lunghi non ci starebbero).
-            Sulla home non compaiono: la navigazione è l'indice nell'hero. */}
+        {/* Nav links — visibili solo da lg in su (sotto, i testi più lunghi non ci starebbero) */}
         {!isHome && (
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {links.map(link => (
               <NavLink
                 key={link.to}
                 to={link.to}
-                className={({ isActive }) => `text-sm transition-colors ${isActive
-                  ? 'text-pink-500 dark:text-pink-400'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                  }`}
+                className={({ isActive }) => `text-sm xl:text-base decoration-[3px] underline-offset-[6px] hover:underline ${FOCUS} ${isActive ? 'font-semibold underline' : ''}`}
               >
                 {link.label}
               </NavLink>
@@ -71,7 +69,7 @@ export function Navbar() {
           {/* Toggle tema: ☀️ in dark mode per tornare al chiaro, 🌙 in light mode per il buio */}
           <button
             onClick={toggleTheme}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className={`w-9 h-9 flex items-center justify-center rounded-full border-2 border-pop-blu dark:border-pop-burro hover:bg-pop-sole hover:text-pop-blu transition-colors ${FOCUS}`}
             aria-label="Toggle dark mode"
           >
             {theme === 'dark' ? (
@@ -91,7 +89,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label="Lingua / Language / Sprache"
-            className="flex items-center p-0.5 rounded-full border border-pink-200 dark:border-pink-800"
+            className="flex items-center p-0.5 rounded-full border-2 border-pop-blu dark:border-pop-burro"
           >
             {LANGUAGES.map(code => (
               <button
@@ -101,9 +99,9 @@ export function Navbar() {
                 onClick={() => setLang(code)}
                 aria-pressed={lang === code}
                 aria-label={`${code.toUpperCase()} – ${LANGUAGE_NAMES[code]}`}
-                className={`text-xs font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-1.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pink-400 ${lang === code
-                  ? 'bg-pink-100 dark:bg-pink-950 text-pink-600 dark:text-pink-300'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-pink-500 dark:hover:text-pink-400'
+                className={`text-xs font-semibold tracking-wider uppercase px-2 sm:px-2.5 py-1.5 rounded-full transition-colors ${FOCUS} ${lang === code
+                  ? 'bg-pop-blu text-pop-burro dark:bg-pop-burro dark:text-pop-blu'
+                  : 'hover:bg-pop-sole hover:text-pop-blu'
                   }`}
               >
                 {code}
@@ -114,19 +112,14 @@ export function Navbar() {
           {/* Hamburger — visibile sotto lg, mai sulla home */}
           {!isHome && (
             <button
-              className="lg:hidden p-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+              className={`lg:hidden -mr-1.5 p-1.5 ${FOCUS}`}
               onClick={() => setMenuOpen(prev => !prev)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
-              {menuOpen ? (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeWidth={3} d={menuOpen ? 'M5 19L19 5M5 5l14 14' : 'M3 6h18M3 12h18M3 18h18'} />
+              </svg>
             </button>
           )}
         </div>
@@ -134,21 +127,21 @@ export function Navbar() {
 
       {/* Menu mobile — si apre sotto la navbar quando menuOpen è true */}
       {!isHome && menuOpen && (
-        <div className="lg:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-6 py-5 flex flex-col gap-4">
-          {links.map(link => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={({ isActive }) => `text-sm transition-colors py-1 ${isActive
-                ? 'text-pink-500 dark:text-pink-400'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
-                }`}
-              onClick={() => setMenuOpen(false)}   // chiudi il menu dopo il click
-            >
-              {link.label}
-            </NavLink>
-          ))}
-        </div>
+        <nav className="lg:hidden max-h-[calc(100svh-4rem)] overflow-y-auto px-6 pb-6">
+          <ul className="border-b-[3px] border-current">
+            {links.map(link => (
+              <li key={link.to} className="border-t-[3px] border-current">
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) => `fill-row flex min-h-[4rem] items-center px-3 font-display text-2xl font-extrabold tracking-[-0.03em] decoration-[3px] underline-offset-[6px] ${isActive ? 'underline' : ''}`}
+                  onClick={() => setMenuOpen(false)}   // chiudi il menu dopo il click
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
     </header>
   )

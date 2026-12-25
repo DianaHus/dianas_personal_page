@@ -7,11 +7,20 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      colors: {
+        // Colori del sito: burro e blu si ribaltano tra chiaro e scuro, sole è l'accento
+        // (sopra il sole il testo è sempre blu)
+        pop: {
+          burro: '#FFF3C4',
+          blu: '#1B2FBF',
+          sole: '#FFD84A',
+        },
+      },
       fontFamily: {
-        // Serif per i titoli — elegante e con carattere
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        // Sans-serif per il corpo — leggibile e moderna
+        // Testi
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        // Titoli
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
       },
     },
   },

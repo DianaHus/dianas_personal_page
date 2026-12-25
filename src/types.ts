@@ -46,6 +46,7 @@ export interface EventItem {
   title: string
   organizer: string
   location: string
+  summary: string           // una frase, sempre visibile; la descrizione completa si apre a parte
   description: string
   result: string | null // es. "1st Place", null se partecipazione
   tags: string[]

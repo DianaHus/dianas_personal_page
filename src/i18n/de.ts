@@ -12,7 +12,7 @@ export const de: Translations = {
 
   hero: {
     greeting: 'Nenn mich einfach\u00A0„Di“',
-    role: 'Diana Husanu, Computer Engineer',
+    role: 'Diana Husanu, Computer Engineer @ Empatica',
     tagline: 'Code, der (fast) immer funktioniert, angetrieben von Neugier und Koffein.',
   },
 
@@ -59,38 +59,8 @@ export const de: Translations = {
       'Dinge, die ich gebaut habe: manche fürs Studium, manche zum Spaß und manche, weil ich nicht schlafen konnte.',
     githubLabel: 'GitHub',
     demoLabel: 'Live-Demo',
+    detailsLabel: 'Details',
     items: [
-      {
-        title: 'VR Tolerance Chain Analysis',
-        description:
-          'Masterarbeit (abgeschlossen). Ein Python-Plugin für Autodesk VRED, das Toleranzdaten aus 3DCS analysiert und die Spalt- und Bündigkeitsmaße (Gap & Flush) von Fahrzeugbauteilen direkt in der 3D-Szene visualisiert.',
-        stack: ['Python', 'Autodesk VRED', '3DCS', 'pandas', 'VR'],
-        github: '',
-        demo: null,
-        image: null,
-        features: [
-          'Einlesen der 3DCS-Tabellen mit Gap- und Flush-Toleranzdaten über pandas',
-          'Interaktive 3D-Kugeln an den exakten Messkoordinaten in der VRED-Szene',
-          'Klick auf eine Kugel zeigt die Messdetails und wählt sie für den Export aus',
-          'Erzeugung der Eingabedatei für das nVIZ Perceived Quality Plugin',
-          'VR-Visualisierung der geometrischen Verformungen bei minimaler, maximaler und mittlerer Toleranz',
-        ],
-      },
-      {
-        title: 'Music Mood Classifier',
-        description:
-          'Neuronales Netz, das Songs anhand von Audio-Features aus der Spotify API (tempo, energy, valence, danceability) in Stimmungen einteilt (energiegeladen, melancholisch, ruhig, fröhlich). Die Pipeline umfasst Datensammlung, Preprocessing, Modelltraining und den Vergleich mit Baseline-Klassifikatoren (RandomForest, SVM). Deployment als REST-Endpoint mit FastAPI. In Arbeit.',
-        stack: ['Python', 'PyTorch', 'scikit-learn', 'Spotify API', 'FastAPI'],
-        github: '',
-        demo: null,
-        image: null,
-        features: [
-          'Anbindung der Spotify API für Audio-Features auf Track-Ebene',
-          'End-to-End-ML-Pipeline: Datensammlung, Preprocessing, Training und Evaluation',
-          'Benchmark des Modells gegen RandomForest- und SVM-Baselines',
-          'REST-Endpoint für die Inferenz mit FastAPI',
-        ],
-      },
       {
         title: 'Anomaly Detection (MVTec AD)',
         description:
@@ -108,6 +78,22 @@ export const de: Translations = {
         ],
       },
       {
+        title: 'VR Tolerance Chain Analysis',
+        description:
+          'Masterarbeit (abgeschlossen). Ein Python-Plugin für Autodesk VRED, das Toleranzdaten aus 3DCS analysiert und die Spalt- und Bündigkeitsmaße (Gap & Flush) von Fahrzeugbauteilen direkt in der 3D-Szene visualisiert.',
+        stack: ['Python', 'Autodesk VRED', '3DCS', 'pandas', 'VR'],
+        github: '',
+        demo: null,
+        image: null,
+        features: [
+          'Einlesen der 3DCS-Tabellen mit Gap- und Flush-Toleranzdaten über pandas',
+          'Interaktive 3D-Kugeln an den exakten Messkoordinaten in der VRED-Szene',
+          'Klick auf eine Kugel zeigt die Messdetails und wählt sie für den Export aus',
+          'Erzeugung der Eingabedatei für das nVIZ Perceived Quality Plugin',
+          'VR-Visualisierung der geometrischen Verformungen bei minimaler, maximaler und mittlerer Toleranz',
+        ],
+      },
+      {
         title: 'TravelMates',
         description:
           'REST-API-Backend zur Organisation von Gruppenreisen: gemeinsame Ausgaben mit automatischer Schuldenberechnung, optimiert auf möglichst wenige Überweisungen, dazu Aktivitätenplanung, Dokumentenablage und Gruppennotizen.',
@@ -121,6 +107,21 @@ export const de: Translations = {
           'Aktivitätenkalender mit Bestätigung und Stornierung von Buchungen',
           'Dokumenten-Upload und Volltextsuche über Cloudinary',
           'Asynchrone E-Mail-Benachrichtigungen über Mailgun (Einladungen, Ausgaben, Zahlungen)',
+        ],
+      },
+      {
+        title: 'Music Mood Classifier',
+        description:
+          'Neuronales Netz, das Songs anhand von Audio-Features aus der Spotify API (tempo, energy, valence, danceability) in Stimmungen einteilt (energiegeladen, melancholisch, ruhig, fröhlich). Die Pipeline umfasst Datensammlung, Preprocessing, Modelltraining und den Vergleich mit Baseline-Klassifikatoren (RandomForest, SVM). Deployment als REST-Endpoint mit FastAPI. In Arbeit.',
+        stack: ['Python', 'PyTorch', 'scikit-learn', 'Spotify API', 'FastAPI'],
+        github: '',
+        demo: null,
+        image: null,
+        features: [
+          'Anbindung der Spotify API für Audio-Features auf Track-Ebene',
+          'End-to-End-ML-Pipeline: Datensammlung, Preprocessing, Training und Evaluation',
+          'Benchmark des Modells gegen RandomForest- und SVM-Baselines',
+          'REST-Endpoint für die Inferenz mit FastAPI',
         ],
       },
       {
@@ -148,18 +149,18 @@ export const de: Translations = {
       title: 'Ausbildung',
       items: [
         {
-          year: 'Okt. 2018 – Dez. 2022',
-          title: 'Bachelor in Computer Engineering',
-          place: 'Politecnico di Torino',
-          description:
-            'Dreijähriger Studiengang mit Schwerpunkt auf Softwareentwicklung, Computersystemen und digitaler Infrastruktur. Inhalte: Algorithmen, Betriebssysteme, Datenbanken und Methoden der Softwareentwicklung, an einer der führenden technischen Universitäten Italiens.',
-        },
-        {
           year: 'Dez. 2022 – Juli 2026',
           title: 'Master in Computer Engineering – Schwerpunkt Software',
           place: 'Politecnico di Torino',
           description:
             'Weiterführender Studiengang mit Fokus auf Entwurf und Management komplexer Softwaresysteme. Der Schwerpunkt Software vertieft Architektur, Codequalität und die Wartung von Projekten, an denen große Teams arbeiten.',
+        },
+        {
+          year: 'Okt. 2018 – Dez. 2022',
+          title: 'Bachelor in Computer Engineering',
+          place: 'Politecnico di Torino',
+          description:
+            'Dreijähriger Studiengang mit Schwerpunkt auf Softwareentwicklung, Computersystemen und digitaler Infrastruktur. Inhalte: Algorithmen, Betriebssysteme, Datenbanken und Methoden der Softwareentwicklung, an einer der führenden technischen Universitäten Italiens.',
         },
         {
           year: '2026',
@@ -174,11 +175,11 @@ export const de: Translations = {
       title: 'Berufserfahrung',
       items: [
         {
-          year: '2018 – heute',
-          title: 'Private Nachhilfelehrerin',
-          place: 'Freiberuflich',
+          year: 'Sept. 2026 – heute',
+          title: 'Graduate Engineer',
+          place: 'Empatica, Mailand',
           description:
-            'Über sechs Jahre Nachhilfe in Informatik, Mathematik, Physik und Chemie. Komplexe Themen zu erklären hat mir beigebracht, klar zu kommunizieren und mich auf unterschiedliche Lerntypen einzustellen. Wenn sich jemand plötzlich für ein Fach begeistert, das vorher eine Qual war, ist das meine größte Motivation.',
+            'Graduate Program in einem Unternehmen, das medizinische Wearables für die klinische Forschung und das Patientenmonitoring entwickelt. Data-Rotation (abgeschlossen): Ich habe einen manuellen Prozess automatisiert, der reihum jeweils eine Person im Team 8 Stunden im Monat gekostet hat. Jetzt dauert er 30 bis 60 Minuten, und der Backlog ist abgebaut. Die Verantwortung dafür liegt weiterhin bei mir. Außerdem habe ich Datenanalysen als Grundlage für technische Entscheidungen durchgeführt. Mobile-Rotation (aktuell): Ich setze die Lösung um, die sich aus einer meiner Analysen ergeben hat, und verantworte auch die Änderungen, die gemeinsam mit dem Firmware-Team entstehen.',
         },
         {
           year: 'Nov. 2025 – Juni 2026',
@@ -188,11 +189,11 @@ export const de: Translations = {
             'Im Rahmen meiner Masterarbeit habe ich eine Virtual-Reality-Anwendung zur Analyse von Toleranzketten im Automobildesign entwickelt und dabei Softwareentwicklung und industrielle Designprozesse zusammengebracht.',
         },
         {
-          year: 'Sept. 2026 – heute',
-          title: 'Graduate Engineer',
-          place: 'Empatica, Mailand',
+          year: '2018 – heute',
+          title: 'Private Nachhilfelehrerin',
+          place: 'Freiberuflich',
           description:
-            'Graduate Program in einem Unternehmen, das medizinische Wearables für die klinische Forschung und das Patientenmonitoring entwickelt. Data-Rotation (abgeschlossen): Ich habe einen manuellen Prozess automatisiert, der reihum jeweils eine Person im Team 8 Stunden im Monat gekostet hat. Jetzt dauert er 30 bis 60 Minuten, und der Backlog ist abgebaut. Die Verantwortung dafür liegt weiterhin bei mir. Außerdem habe ich Datenanalysen als Grundlage für technische Entscheidungen durchgeführt. Mobile-Rotation (aktuell): Ich setze die Lösung um, die sich aus einer meiner Analysen ergeben hat, und verantworte auch die Änderungen, die gemeinsam mit dem Firmware-Team entstehen.',
+            'Über sechs Jahre Nachhilfe in Informatik, Mathematik, Physik und Chemie. Komplexe Themen zu erklären hat mir beigebracht, klar zu kommunizieren und mich auf unterschiedliche Lerntypen einzustellen. Wenn sich jemand plötzlich für ein Fach begeistert, das vorher eine Qual war, ist das meine größte Motivation.',
         },
       ],
     },
@@ -201,6 +202,7 @@ export const de: Translations = {
   events: {
     title: 'Hackathons & Events',
     upcomingLabel: 'Demnächst',
+    storyLabel: 'Die ganze Geschichte',
     items: [
       {
         date: '20.–30. Okt. 2026',
@@ -208,6 +210,7 @@ export const de: Translations = {
         organizer: 'ETH Entrepreneur Club × Glencore',
         location: 'Laax & Zürich, Schweiz',
         result: '2. Platz',
+        summary: 'Fünf Tage in einem Glaswürfel in Zürich, im Team von Glencore. Das Ergebnis: Aval, eine KI-Plattform, die Wassermodelle prüft.',
         description:
           'Zuerst das OutCube: fünf unglaublich lehrreiche Tage, fast alle in Laax in den Schweizer Alpen. Workshops zu Kommunikation, Human-Centred Design, KI, Business und Moonshot-Ideen, Treffen mit Unternehmen wie Roche, ABB und On, ein Design Sprint und der Austausch mit Leuten, die schon vor uns im Würfel gelebt hatten. Mitte der Woche dann die große Enthüllung der Teams. Danach das InCube: fünf Tage in Zürich, zu fünft in einem Glaswürfel leben und arbeiten, im Team von Glencore. Die Frage war, wie man mit KI komplexe Wassermodelle schneller und zuverlässiger erstellen und miteinander verbinden kann. Ausgangspunkt war ein fiktiver Standort, an dem saures Grundwasser, eine Altlast früherer Minen, rund 25 km weit gewandert war. Daraus entstand Aval, eine Plattform, die sich zwischen die Komponenten des Modells schaltet: Sie prüft jede hochgeladene Datei, schlägt Korrekturen zur Freigabe vor und benachrichtigt nur die betroffenen Teams. Ich habe mich um das Software Engineering gekümmert. Im Finale an der ETH haben wir Aval präsentiert und den zweiten Platz geholt.',
         tags: ['Startup', 'KI', 'Umwelt'],
@@ -221,6 +224,7 @@ export const de: Translations = {
         organizer: 'BCG Platinion',
         location: 'Mailand, Italien',
         result: null,
+        summary: 'Felix Field, der Prototyp einer Plattform, die Landwirtinnen und Landwirten in Malawi zeigt, wo sie zuerst handeln sollten.',
         description:
           'Zwei Tage gegen den Welthunger, bei einem Hackathon, der gleichzeitig in mehreren Städten weltweit stattfand. Ausgangspunkt war Felix, ein fiktiver Agrarberater, der in Kasungu in Malawi ganz allein 600 Felder betreut. Für ihn haben wir Felix Field gebaut, den Prototyp einer Plattform, die Bodensensoren, Drohnenbilder, Pflanzenfotos und Wetterdaten zusammenführt. Sie meldet Krankheiten, Wasser- oder Düngerbedarf und den richtigen Erntezeitpunkt und ordnet die Maßnahmen nach Priorität, damit die knappen Ressourcen dort landen, wo sie am dringendsten gebraucht werden. Wer kein Smartphone hat, bekommt die Warnung über eine farbige Laterne auf dem Feld. Wir waren zu fünft: zwei Jungs, die sich besser mit Modellen auskannten, zwei Mädels, die beim Business-Teil Großartiges geleistet haben, und ich, zuständig für die Umsetzung der App. Jemand meinte, man merkt mir an, wie gern ich entwickle. Das habe ich mir gemerkt. Die Sensor- und Drohnendaten waren in der Demo simuliert. Stack: Next.js, TypeScript, Claude.',
         tags: ['AI for Good', 'Landwirtschaft', 'Soziale Wirkung'],
@@ -235,6 +239,7 @@ export const de: Translations = {
         organizer: 'Lovable × Databricks',
         location: 'London, UK',
         result: null,
+        summary: 'Patient Insights Hub, ein klinisches Dashboard mit KI-Zusammenfassungen und KI-Chat zu den Daten einzelner Patienten.',
         description:
           'Eintägiger Hackathon im Londoner Büro von Databricks rund um die Konnektoren, die Lovable mit den Lakehouses von Databricks verbinden. Aus den bereitgestellten Datenbanken habe ich mir die mit den Patientenakten einer Hausarztpraxis ausgesucht und Patient Insights Hub gebaut: ein klinisches Dashboard, mit dem man Patienten suchen und Besuche, Verschreibungen, Laborwerte und Notizen durchsehen kann, mit Daten, die per SQL live aus Databricks kommen. Dazu kamen zwei Funktionen mit generativer KI, jeweils auf einen einzelnen Patienten beschränkt: eine automatische klinische Zusammenfassung und ein Q&A-Chat. Beide stützen sich strikt auf die abgerufenen Daten, ohne medizinische Ratschläge oder diagnostische Schlüsse. Stack: React 19, TanStack Start/Router, Vercel AI SDK mit Gemini.',
         tags: ['Databricks', 'Lovable', 'Healthcare AI'],
@@ -245,6 +250,7 @@ export const de: Translations = {
         organizer: 'Empatica',
         location: 'Mailand, Italien',
         result: null,
+        summary: 'Eine Web-App, die Pflegekräften mit Daten von Wearables zeigt, um wen sie sich zuerst kümmern sollten.',
         description:
           'Ein Tag in den Büros von Empatica mit einer Aufgabe aus der medizinischen Triage: ein Tool bauen, das 6 Patienten mit chronischen neurologischen Erkrankungen nach Behandlungspriorität ordnet, auf Basis von 7 Tagen Wearable-Daten (HR, EDA, Temperatur, Beschleunigung + Selbstauskünfte), abgerufen über eine REST API. Unser Team hat eine Web-App für Pflegekräfte entwickelt und eine überzeugende Präsentation gehalten. Die Zusammenarbeit lief hervorragend: eine der schönsten Erfahrungen im Team, die ich bisher gemacht habe.',
         tags: ['Healthcare', 'Data Analysis', 'Wearables'],
@@ -255,6 +261,7 @@ export const de: Translations = {
         organizer: 'TIM',
         location: 'Turin, Italien (OGR)',
         result: null,
+        summary: 'Die Idee für eine App für die VR-Brille, die Patienten ihre Diagnose erklärt, Phase für Phase.',
         description:
           'Ausgewählt für einen Vormittag Gruppenarbeit im Customer Innovation Center von TIM in den OGR in Turin. Unser Team hat eine XR-Lösung (ein Tool für die VR-Brille) entworfen, die Menschen mit schweren Erkrankungen (Krebs, Autoimmunerkrankungen) hilft, ihre Diagnose und den Krankheitsverlauf zu verstehen und zu wissen, was sie in jeder Phase erwartet. Das Team von TIM bezeichnete die Lösung als wirklich innovativ.',
         tags: ['XR / VR', 'Healthcare', 'Women in STEM'],
@@ -265,6 +272,7 @@ export const de: Translations = {
         organizer: 'LifeAtPolito × Lovable',
         location: 'Turin, Italien',
         result: null,
+        summary: 'Eine App, die per KI-Sprachchat Events für Lokale erstellt.',
         description:
           'Eine App, mit der Lokale und Vereine per KI-Sprachchat Events anlegen können (mit Anbindung an die OpenAI API). Die Events landen bei Parley, einem Startup aus Turin, dessen Chatbot Menschen auf der Suche nach gemeinsamen Aktivitäten (ein Aperitivo mit Unbekannten, ein Tennismatch, eine Lerngruppe) mit dem zusammenbringt, was in ihrer Nähe los ist. Ich bin stolz auf unsere Arbeit, auch wenn es nicht fürs Treppchen gereicht hat.',
         tags: ['Voice AI', 'OpenAI', 'Social'],
@@ -274,7 +282,8 @@ export const de: Translations = {
         title: 'Hackathon SIAE & DataPizza',
         organizer: 'SIAE & DataPizza',
         location: 'Rom, Italien',
-        result: null,
+        result: 'Top 10 von über 650',
+        summary: 'Ein Plugin für Claude Code, von Grund auf selbst gebaut und dann live genutzt, um SIAE+ zu entwickeln.',
         description:
           'Unter den Top 10 von über 650 Bewerbungen ausgewählt. Ich habe von Grund auf ein Plugin für Claude Code gebaut: SessionStart-Hook, Conventional-Commits-Gate, ein Reviewer-Agent mit Token-Budget und 4 Skill-Dateien (Brainstorming, TDD, Implementierung, Verifikation). Danach habe ich das Plugin live eingesetzt, um SIAE+ zu entwickeln: Vue-3-Frontend, TypeScript/Express-Backend, JWT-Auth, bcrypt und 70 % Testabdeckung mit Vitest.',
         tags: ['Plugin Dev', 'Full Stack', 'Claude Code'],
@@ -285,6 +294,7 @@ export const de: Translations = {
         organizer: 'BEST Politecnico di Torino × NTT DATA',
         location: 'Turin, Italien',
         result: '1. Platz (143 Teilnehmende, 40+ Teams)',
+        summary: 'Mein erster Hackathon: Ich habe ein vierköpfiges Team geleitet. Die Frage: Wo lohnt sich KI in der Autobranche?',
         description:
           'Mein erster Hackathon. Und wir haben ihn gewonnen. Ich habe ein interdisziplinäres Team von 4 Personen durch die gesamte Challenge geführt: eine Branche auswählen, KI-Potenziale entlang der Wertschöpfungskette identifizieren, Use Cases priorisieren und eine strategische Make-or-Buy-Empfehlung abgeben. Unsere Wahl fiel auf Automotive. Wir haben 20 KI-Use-Cases in vier Prozessbereichen bewertet (Embedded SW Development, Cybersecurity Engineering, V&V und Predictive Maintenance) und einer Jury aus Fachleuten von NTT DATA vier abschließende Empfehlungen präsentiert.',
         tags: ['AI Strategy', 'Automotive', 'Team Lead'],
