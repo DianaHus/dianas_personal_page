@@ -149,14 +149,14 @@ export const it: Translations = {
             'Percorso triennale focalizzato su ingegneria del software, sistemi informatici e infrastrutture digitali. Copre algoritmi, sistemi operativi, basi di dati e metodologie di sviluppo software, in uno dei principali atenei tecnici d\'Italia.',
         },
         {
-          year: 'Dic 2022 – In corso',
+          year: 'Dic 2022 – Lug 2026',
           title: 'Laurea Magistrale in Ingegneria Informatica – Percorso Software',
           place: 'Politecnico di Torino',
           description:
-            'Percorso avanzato focalizzato sulla progettazione e gestione di sistemi software complessi. Il percorso Software approfondisce architettura, qualità del codice e manutenzione di progetti che coinvolgono team numerosi. Attualmente in corso.',
+            'Percorso avanzato focalizzato sulla progettazione e gestione di sistemi software complessi. Il percorso Software approfondisce architettura, qualità del codice e manutenzione di progetti che coinvolgono team numerosi.',
         },
         {
-          year: '2026 – In corso',
+          year: '2026',
           title: 'Google Machine Learning Crash Course',
           place: 'Google Developers (online)',
           description:

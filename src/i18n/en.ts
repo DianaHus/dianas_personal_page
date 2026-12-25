@@ -204,14 +204,14 @@ export const en: Translations = {
             'Three-year programme focused on software engineering, computer systems, and digital infrastructure. Covered algorithms, operating systems, databases, and software development methodologies at one of Italy\'s top technical universities.',
         },
         {
-          year: 'Dec 2022 – Present',
+          year: 'Dec 2022 – Jul 2026',
           title: "Master's Degree in Computer Engineering – Software Track",
           place: 'Politecnico di Torino',
           description:
-            'Advanced programme focused on designing and managing large-scale software systems. The Software track emphasises software architecture, quality, and maintenance of complex projects involving large teams. Currently in progress.',
+            'Advanced programme focused on designing and managing large-scale software systems. The Software track emphasises software architecture, quality, and maintenance of complex projects involving large teams.',
         },
         {
-          year: '2026 – Present',
+          year: '2026',
           title: 'Google Machine Learning Crash Course',
           place: 'Google Developers (online)',
           description:
