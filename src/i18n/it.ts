@@ -199,10 +199,10 @@ export const it: Translations = {
         date: '20-30 Ott 2026',
         title: 'InCube Challenge 2026',
         organizer: 'ETH Entrepreneur Club × Glencore',
-        location: 'Alpi svizzere e Zurigo',
+        location: 'Laax e Zurigo, Svizzera',
         result: '2° posto',
         description:
-          "Prima l'OutCube, un ritiro sulle Alpi svizzere per prepararci e fare squadra. Poi l'InCube: cinque giorni a Zurigo a vivere e lavorare in cinque dentro un cubo di vetro, nel team di Glencore. La domanda era come usare l'AI per costruire e collegare modelli idrici complessi in modo più veloce e affidabile. Siamo partiti da un sito fittizio in cui acque sotterranee acide, eredità di vecchie miniere, avevano percorso circa 25 km. Da lì è nata Aval, una piattaforma che si inserisce tra i componenti del modello: controlla ogni file caricato, propone correzioni da approvare e avvisa solo i team coinvolti. Io mi sono occupata della parte di software engineering. L'abbiamo presentata in finale all'ETH e siamo arrivati secondi.",
+          "Prima l'OutCube: cinque giorni super formativi, quasi tutti a Laax, sulle Alpi svizzere. Workshop su comunicazione, human-centred design, AI, business e idee moonshot, incontri con aziende come Roche, ABB e On, un design sprint e il confronto con chi aveva vissuto il cubo prima di noi. A metà settimana, la rivelazione delle squadre. Poi l'InCube: cinque giorni a Zurigo a vivere e lavorare in cinque dentro un cubo di vetro, nel team di Glencore. La domanda era come usare l'AI per costruire e collegare modelli idrici complessi in modo più veloce e affidabile. Siamo partiti da un sito fittizio in cui acque sotterranee acide, eredità di vecchie miniere, avevano percorso circa 25 km. Da lì è nata Aval, una piattaforma che si inserisce tra i componenti del modello: controlla ogni file caricato, propone correzioni da approvare e avvisa solo i team coinvolti. Io mi sono occupata della parte di software engineering. L'abbiamo presentata in finale all'ETH e siamo arrivati secondi.",
         tags: ['Startup', 'AI', 'Ambiente'],
         links: [
           { label: 'Glencore', url: 'https://www.glencore.com/media-and-insights/insights/2026-11-glencore-incube-challenge' },

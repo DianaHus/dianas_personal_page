@@ -254,10 +254,10 @@ export const en: Translations = {
         date: '20-30 Oct 2026',
         title: 'InCube Challenge 2026',
         organizer: 'ETH Entrepreneur Club × Glencore',
-        location: 'Swiss Alps & Zurich',
+        location: 'Laax & Zurich, Switzerland',
         result: '2nd Place',
         description:
-          "First came OutCube, a retreat in the Swiss Alps to prepare and get to know each other. Then InCube: five days in Zurich, five of us living and working inside a glass cube, on the Glencore team. The question was how to use AI to build and connect complex water models faster and more reliably. We started from a fictional site where acidic groundwater, a legacy of historic mining, had travelled about 25 km. That led to Aval, a platform that sits between the components of a water model: it checks every uploaded file, suggests fixes to approve, and alerts only the teams affected. I took care of the software engineering. We pitched it at the final at ETH and came second.",
+          "First came OutCube: five intense days of learning, mostly in Laax, in the Swiss Alps. Workshops on communication, human-centred design, AI, business and moonshot thinking, talks from companies like Roche, ABB and On, a design sprint, and a panel with people who had lived in the cube before us. Midway through the week came the team reveal. Then InCube: five days in Zurich, five of us living and working inside a glass cube, on the Glencore team. The question was how to use AI to build and connect complex water models faster and more reliably. We started from a fictional site where acidic groundwater, a legacy of historic mining, had travelled about 25 km. That led to Aval, a platform that sits between the components of a water model: it checks every uploaded file, suggests fixes to approve, and alerts only the teams affected. I took care of the software engineering. We pitched it at the final at ETH and came second.",
         tags: ['Startup', 'AI', 'Environment'],
         links: [
           { label: 'Glencore', url: 'https://www.glencore.com/media-and-insights/insights/2026-11-glencore-incube-challenge' },
