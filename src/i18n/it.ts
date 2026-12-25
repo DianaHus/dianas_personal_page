@@ -129,7 +129,7 @@ export const it: Translations = {
       {
         title: 'Stuff Happens',
         description:
-          "Applicazione full stack ispirata al gioco \"Shit Happens\", con tema originale \"Transportation Hoes\". Pescate una carta e posizionatela nell'ordine corretto per indice di sfiga: 3 errori e si perde, 3 corrette di fila e si vince.",
+          "Applicazione full stack ispirata al gioco \"Shit Happens\", con tema originale \"Transportation Woes\". Pescate una carta e posizionatela nell'ordine corretto per indice di sfiga: 3 errori e si perde, 3 corrette di fila e si vince.",
         stack: ['Node.js', 'Express.js', 'React', 'JavaScript', 'SQLite'],
         github: 'https://github.com/DianaHus/exam-Web-Applications-1-Stuff-Happens',
         demo: null,
@@ -226,7 +226,7 @@ export const it: Translations = {
         organizer: 'BCG Platinion',
         location: 'Milano, Italia',
         result: null,
-        summary: 'Felix Field, il prototipo di una piattaforma che dice agli agricoltori del Malawi dove intervenire prima.',
+        summary: 'Felix Field, il prototipo di una piattaforma che aiuta un consulente agricolo in Malawi a capire in quali campi intervenire prima.',
         description:
           "Due giorni contro la fame nel mondo, in un hackathon che si è svolto in contemporanea in più città del mondo. Siamo partiti da Felix, un consulente agricolo immaginario che a Kasungu, in Malawi, segue da solo 600 campi. Per lui abbiamo costruito Felix Field, il prototipo di una piattaforma che unisce sensori nel suolo, immagini da drone, foto delle piante e meteo. Segnala malattie, bisogno di acqua o fertilizzante e momento giusto per il raccolto, poi ordina gli interventi per priorità, così le poche risorse vanno dove servono di più. Agli agricoltori senza smartphone l'avviso arriva da un lampione colorato nel campo. Eravamo in cinque: due ragazzi più esperti di modelli, due ragazze che hanno fatto un gran lavoro sul business e io sull'implementazione dell'app. Mi hanno detto che si vede che mi piace sviluppare, e me lo tengo stretto. Nella demo i dati di sensori e droni erano simulati. Stack: Next.js, TypeScript, Claude.",
         tags: ['AI for Good', 'Agricoltura', 'Impatto Sociale'],
