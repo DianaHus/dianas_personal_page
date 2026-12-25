@@ -8,7 +8,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Colori della home: burro e blu si ribaltano tra chiaro e scuro, sole è l'accento
+        // Colori del sito: burro e blu si ribaltano tra chiaro e scuro, sole è l'accento
+        // (sopra il sole il testo è sempre blu)
         pop: {
           burro: '#FFF3C4',
           blu: '#1B2FBF',
@@ -16,11 +17,9 @@ export default {
         },
       },
       fontFamily: {
-        // Serif per i titoli — elegante e con carattere
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        // Sans-serif per il corpo — leggibile e moderna
+        // Testi
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        // Titoli della home
+        // Titoli
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
       },
     },

@@ -24,45 +24,37 @@ export function GermanStreak() {
   }, [])
 
   return (
-    <div className="rounded-2xl p-6 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm">
-      <h3 className="font-serif text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
-        {/* Le due frasi sono sovrapposte nella stessa cella, così la card non si muove.
+    <div className="bg-pop-sole p-6 text-pop-blu lg:p-8">
+      <h2 className="title text-[1.75rem] leading-tight">
+        {/* Le due frasi sono sovrapposte nella stessa cella, così il blocco non si muove.
             È un button per funzionare anche da tastiera e con un tocco su mobile. */}
         <button type="button" className="group grid text-left cursor-default">
-          <span lang="de" className="col-start-1 row-start-1 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
+          <span lang="de" className="col-start-1 row-start-1 motion-safe:transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
             {GERMAN_TITLE}
           </span>
-          <span className="col-start-1 row-start-1 text-pink-500 dark:text-pink-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="col-start-1 row-start-1 opacity-0 motion-safe:transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             {german.title}
           </span>
         </button>
-      </h3>
-      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-        {german.text}
+      </h2>
+      <p className="mt-3 max-w-[42rem]">{german.text}</p>
+
+      <p className="mt-6">
+        <span className="title block text-[clamp(7rem,14vw,13rem)] leading-[0.85]">{days}</span>
+        <span className="mt-3 block font-semibold">{german.streakLabel}</span>
       </p>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <svg className="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z" />
-        </svg>
-        <span className="font-serif lining-nums text-5xl font-medium leading-none text-gray-900 dark:text-gray-100">
-          {days}
-        </span>
-        <span className="text-sm text-gray-500 dark:text-gray-400">{german.streakLabel}</span>
-      </div>
-
       {PROFILE_URL && (
-        <a
-          href={PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 w-fit text-sm font-medium text-pink-500 bg-pink-50 dark:bg-pink-950/40 hover:bg-pink-100 dark:hover:bg-pink-950/70 transition-colors px-3 py-1 rounded-full flex items-center gap-1.5"
-        >
-          {german.linkLabel}
-          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
+        <p className="mt-6">
+          <a
+            href={PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline decoration-2 underline-offset-4 hover:bg-pop-blu hover:text-pop-sole"
+          >
+            {german.linkLabel}
+          </a>
+        </p>
       )}
     </div>
   )
