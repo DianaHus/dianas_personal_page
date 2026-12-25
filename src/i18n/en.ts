@@ -1,4 +1,4 @@
-import type { Project, ExperienceItem, EventItem } from '../types'
+import type { Project, ExperienceItem, EventItem, GermanBlock } from '../types'
 
 // =============================================================================
 // INTERFACCIA DELLE TRADUZIONI
@@ -26,6 +26,7 @@ export interface Translations {
     bio: string[]   // ogni elemento è un paragrafo
     loves: { title: string; items: string[] }
     dislikes: { title: string; items: string[] }
+    german: GermanBlock
   }
   projects: {
     title: string
@@ -100,6 +101,12 @@ export const en: Translations = {
         'Overly complicated solutions',
         '"Just one quick change" requests',
       ],
+    },
+    german: {
+      title: "Hellooo! I only understand “train station”",
+      text: "I swear it's a real German idiom: it means “I don't understand a thing”. I'm learning, one green owl at a time.",
+      streakLabel: "day streak on Duolingo",
+      linkLabel: "Follow me on Duolingo",
     },
   },
 

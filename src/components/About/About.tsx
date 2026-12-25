@@ -1,4 +1,5 @@
 import { useLanguage } from '../../i18n/LanguageContext'
+import { GermanStreak } from './GermanStreak'
 
 export function About() {
   const { t } = useLanguage()
@@ -30,41 +31,45 @@ export function About() {
             ))}
           </div>
 
-          {/* Colonna destra: due liste */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          {/* Colonna destra: due liste e, sotto, il blocco sul tedesco */}
+          <div className="space-y-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
 
-            {/* Lista "cose che adoro" */}
-            <div>
-              <h3 className="font-serif text-lg font-medium text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
-                <span className="text-pink-400" aria-hidden="true">♥</span>
-                {about.loves.title}
-              </h3>
-              <ul className="space-y-2.5">
-                {/* `item` è `string` — TypeScript lo sa perché `loves.items` è `string[]` */}
-                {about.loves.items.map((item, i) => (
-                  <li key={i} className="text-sm text-gray-500 dark:text-gray-400 flex items-start gap-2.5">
-                    <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              {/* Lista "cose che adoro" */}
+              <div>
+                <h3 className="font-serif text-lg font-medium text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+                  <span className="text-pink-400" aria-hidden="true">♥</span>
+                  {about.loves.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {/* `item` è `string` — TypeScript lo sa perché `loves.items` è `string[]` */}
+                  {about.loves.items.map((item, i) => (
+                    <li key={i} className="text-sm text-gray-500 dark:text-gray-400 flex items-start gap-2.5">
+                      <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-pink-300 flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Lista "cose di cui farei a meno" */}
+              <div>
+                <h3 className="font-serif text-lg font-medium text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+                  <span className="text-gray-400 dark:text-gray-500" aria-hidden="true">✕</span>
+                  {about.dislikes.title}
+                </h3>
+                <ul className="space-y-2.5">
+                  {about.dislikes.items.map((item, i) => (
+                    <li key={i} className="text-sm text-gray-500 dark:text-gray-400 flex items-start gap-2.5">
+                      <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            {/* Lista "cose di cui farei a meno" */}
-            <div>
-              <h3 className="font-serif text-lg font-medium text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
-                <span className="text-gray-400 dark:text-gray-500" aria-hidden="true">✕</span>
-                {about.dislikes.title}
-              </h3>
-              <ul className="space-y-2.5">
-                {about.dislikes.items.map((item, i) => (
-                  <li key={i} className="text-sm text-gray-500 dark:text-gray-400 flex items-start gap-2.5">
-                    <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <GermanStreak />
           </div>
         </div>
       </div>

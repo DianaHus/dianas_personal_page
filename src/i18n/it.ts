@@ -46,6 +46,12 @@ export const it: Translations = {
         'Richieste tipo "Solo una modifica veloce"',
       ],
     },
+    german: {
+      title: "Ciaooo! Capisco solo «stazione»",
+      text: "Giuro che è un vero modo di dire tedesco: significa «non ci capisco niente». Sto imparando, un gufo verde alla volta.",
+      streakLabel: "giorni di fila su Duolingo",
+      linkLabel: "Seguimi su Duolingo",
+    },
   },
 
   projects: {

@@ -52,3 +52,13 @@ export interface EventItem {
   upcoming?: boolean    // true = evento futuro, mostra badge diverso e bordo tratteggiato
   links?: { label: string; url: string }[] // link esterni opzionali, mostrati in fondo alla card
 }
+
+/**
+ * Testi del blocco sul tedesco nella sezione About.
+ */
+export interface GermanBlock {
+  title: string         // traduzione del titolo in tedesco, visibile al passaggio del mouse
+  text: string
+  streakLabel: string   // etichetta accanto al numero di giorni
+  linkLabel: string     // mostrata solo se PROFILE_URL non è vuoto
+}
