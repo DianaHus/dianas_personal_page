@@ -62,6 +62,26 @@ function EventCard({ item }: EventCardProps) {
           </span>
         ))}
       </div>
+
+      {/* Link esterni — solo se presenti */}
+      {item.links && item.links.length > 0 && (
+        <div className="flex flex-wrap gap-3 pt-1">
+          {item.links.map(link => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-pink-500 bg-pink-50 dark:bg-pink-950/40 hover:bg-pink-100 dark:hover:bg-pink-950/70 transition-colors px-3 py-1 rounded-full flex items-center gap-1.5"
+            >
+              {link.label}
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

@@ -50,4 +50,5 @@ export interface EventItem {
   result: string | null // es. "1st Place", null se partecipazione
   tags: string[]
   upcoming?: boolean    // true = evento futuro, mostra badge diverso e bordo tratteggiato
+  links?: { label: string; url: string }[] // link esterni opzionali, mostrati in fondo alla card
 }

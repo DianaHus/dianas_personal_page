@@ -63,7 +63,7 @@ export const en: Translations = {
     about: 'About Me',
     projects: 'My Projects',
     experience: 'My Experience',
-    events: 'Hackatons & Events',
+    events: 'Hackathons & Events',
     contacts: 'Contact me :)',
   },
 
@@ -251,15 +251,31 @@ export const en: Translations = {
     title: 'Hackathons & Events',
     items: [
       {
+        date: '26-30 Oct 2026',
+        title: 'InCube Challenge 2026',
+        organizer: 'ETH Entrepreneur Club × Glencore',
+        location: 'Zurich, Switzerland',
+        result: '2nd Place',
+        description:
+          "Five days, five students and one real problem: the 10th InCube Challenge, on the Glencore team. The question was how to use AI to build and connect complex water models faster and more reliably. We started from a fictional site where acidic groundwater, a legacy of historic mining, had travelled about 25 km. That led to Aval, a platform that sits between the components of a water model: it checks every uploaded file, suggests fixes to approve, and alerts only the teams affected. We pitched it at the final at ETH Zurich and came second.",
+        tags: ['Startup', 'AI', 'Environment'],
+        links: [
+          { label: 'Glencore', url: 'https://www.glencore.com/media-and-insights/insights/2026-11-glencore-incube-challenge' },
+        ],
+      },
+      {
         date: '16-17 Oct 2026',
         title: 'BCG Platinion Hackathon 26',
         organizer: 'BCG Platinion',
         location: 'Milan, Italy',
         result: null,
         description:
-          'Upcoming two-day hackathon focused on fighting world hunger: building tech solutions for food distribution, water access, and malnutrition prevention, guided by BCG Platinion AI Tech Consultants and Architects.',
-        tags: ['AI for Good', 'Social Impact', 'Hackathon'],
-        upcoming: true,
+          "Two days against world hunger, in a hackathon held simultaneously in several cities around the world. We started from Felix, a fictional agricultural officer who looks after 600 fields on his own in Kasungu, Malawi. For him we built Felix Field, a prototype platform combining soil sensors, drone imagery, plant photos and weather data. It flags disease, water or fertiliser needs and the right time to harvest, then ranks actions by priority so scarce resources go where they matter most. Farmers without smartphones get the alert from a colour-coded lamp post in their field. Sensor and drone data were simulated in the demo. Stack: Next.js, TypeScript, Claude.",
+        tags: ['AI for Good', 'Agriculture', 'Social Impact'],
+        links: [
+          { label: 'GitHub', url: 'https://github.com/AnaseDouramane/Hackathon-BCG' },
+          { label: 'BCG Platinion', url: 'https://www.bcgplatinion.com/hackathon' },
+        ],
       },
       {
         date: '24 Jun 2026',
