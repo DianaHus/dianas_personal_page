@@ -251,13 +251,13 @@ export const en: Translations = {
     title: 'Hackathons & Events',
     items: [
       {
-        date: '26-30 Oct 2026',
+        date: '20-30 Oct 2026',
         title: 'InCube Challenge 2026',
         organizer: 'ETH Entrepreneur Club × Glencore',
-        location: 'Zurich, Switzerland',
+        location: 'Swiss Alps & Zurich',
         result: '2nd Place',
         description:
-          "Five days, five students and one real problem: the 10th InCube Challenge, on the Glencore team. The question was how to use AI to build and connect complex water models faster and more reliably. We started from a fictional site where acidic groundwater, a legacy of historic mining, had travelled about 25 km. That led to Aval, a platform that sits between the components of a water model: it checks every uploaded file, suggests fixes to approve, and alerts only the teams affected. We pitched it at the final at ETH Zurich and came second.",
+          "First came OutCube, a retreat in the Swiss Alps to prepare and get to know each other. Then InCube: five days in Zurich, five of us living and working inside a glass cube, on the Glencore team. The question was how to use AI to build and connect complex water models faster and more reliably. We started from a fictional site where acidic groundwater, a legacy of historic mining, had travelled about 25 km. That led to Aval, a platform that sits between the components of a water model: it checks every uploaded file, suggests fixes to approve, and alerts only the teams affected. I took care of the software engineering. We pitched it at the final at ETH and came second.",
         tags: ['Startup', 'AI', 'Environment'],
         links: [
           { label: 'Glencore', url: 'https://www.glencore.com/media-and-insights/insights/2026-11-glencore-incube-challenge' },
@@ -270,7 +270,7 @@ export const en: Translations = {
         location: 'Milan, Italy',
         result: null,
         description:
-          "Two days against world hunger, in a hackathon held simultaneously in several cities around the world. We started from Felix, a fictional agricultural officer who looks after 600 fields on his own in Kasungu, Malawi. For him we built Felix Field, a prototype platform combining soil sensors, drone imagery, plant photos and weather data. It flags disease, water or fertiliser needs and the right time to harvest, then ranks actions by priority so scarce resources go where they matter most. Farmers without smartphones get the alert from a colour-coded lamp post in their field. Sensor and drone data were simulated in the demo. Stack: Next.js, TypeScript, Claude.",
+          "Two days against world hunger, in a hackathon held simultaneously in several cities around the world. We started from Felix, a fictional agricultural officer who looks after 600 fields on his own in Kasungu, Malawi. For him we built Felix Field, a prototype platform combining soil sensors, drone imagery, plant photos and weather data. It flags disease, water or fertiliser needs and the right time to harvest, then ranks actions by priority so scarce resources go where they matter most. Farmers without smartphones get the alert from a colour-coded lamp post in their field. There were five of us: two guys who knew more about models, two girls who did a great job on the business side, and me building the app. Someone told me it shows that I love developing, and I'm holding on to that one. Sensor and drone data were simulated in the demo. Stack: Next.js, TypeScript, Claude.",
         tags: ['AI for Good', 'Agriculture', 'Social Impact'],
         links: [
           { label: 'GitHub', url: 'https://github.com/AnaseDouramane/Hackathon-BCG' },
