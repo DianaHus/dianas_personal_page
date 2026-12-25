@@ -14,6 +14,11 @@ function toExternalHref(value: string) {
   return /^https?:\/\//i.test(value) ? value : `https://${value}`
 }
 
+// Versione breve da mostrare: senza "https://" e "www." (l'href resta completo)
+function toDisplayUrl(value: string) {
+  return value.replace(/^https?:\/\//i, '').replace(/^www\./i, '')
+}
+
 export function Contacts() {
   const { t } = useLanguage()
   const { contacts } = t
@@ -33,7 +38,7 @@ export function Contacts() {
     },
     {
       label: 'LinkedIn',
-      value: contacts.linkedin,
+      value: toDisplayUrl(contacts.linkedin),
       href: toExternalHref(contacts.linkedin),
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -43,7 +48,7 @@ export function Contacts() {
     },
     {
       label: 'GitHub',
-      value: contacts.github,
+      value: toDisplayUrl(contacts.github),
       href: toExternalHref(contacts.github),
       icon: (
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -60,7 +65,7 @@ export function Contacts() {
         {/* Intestazione sezione */}
         <div className="mb-16">
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-pink-400 mb-3">
-            04
+            05
           </p>
           <h2 className="font-serif text-4xl md:text-5xl font-medium text-gray-900 dark:text-gray-100 mb-6">
             {contacts.title}
@@ -71,7 +76,7 @@ export function Contacts() {
         </div>
 
         {/* Link di contatto */}
-        <div className="flex flex-col sm:flex-row gap-8 sm:gap-14">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-8 sm:gap-x-14">
           {links.map(link => (
             <a
               key={link.label}
